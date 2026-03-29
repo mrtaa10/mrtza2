@@ -1,0 +1,58 @@
+#include <iostream>
+#include <vector>
+using namespace std;
+
+int main() {
+    vector<string> tasks;
+    int choice;
+    string task;
+
+    while (true) {
+        cout << "\n--- To-Do List ---\n";
+        cout << "1. عرض المهام\n";
+        cout << "2. إضافة مهمة\n";
+        cout << "3. حذف مهمة\n";
+        cout << "4. خروج\n";
+        cout << "اختار: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            cout << "\nالمهام:\n";
+            if (tasks.empty()) {
+                cout << "ماكو مهام بعد!\n";
+            } else {
+                for (int i = 0; i < tasks.size(); i++) {
+                    cout << i + 1 << ". " << tasks[i] << endl;
+                }
+            }
+        } 
+        else if (choice == 2) {
+            cout << "اكتب المهمة: ";
+            cin.ignore();
+            getline(cin, task);
+            tasks.push_back(task);
+            cout << "تمت الإضافة!\n";
+        } 
+        else if (choice == 3) {
+            int num;
+            cout << "رقم المهمة للحذف: ";
+            cin >> num;
+
+            if (num > 0 && num <= tasks.size()) {
+                tasks.erase(tasks.begin() + num - 1);
+                cout << "تم الحذف!\n";
+            } else {
+                cout << "رقم غير صحيح!\n";
+            }
+        } 
+        else if (choice == 4) {
+            cout << "خروج...\n";
+            break;
+        } 
+        else {
+            cout << "اختيار غير صحيح!\n";
+        }
+    }
+
+    return 0;
+}
